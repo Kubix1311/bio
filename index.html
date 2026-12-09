@@ -175,11 +175,7 @@
             border-radius: 50%;
             object-fit: cover;
             background: #1a0508;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.2rem;
-            color: var(--accent-bright);
+            display: block;
         }
 
         .username {
@@ -382,22 +378,6 @@
             transform: scale(1.04);
         }
 
-        .lang-tag.learning {
-            background: rgba(127, 29, 29, 0.25);
-            border-style: dashed;
-            border-color: rgba(252, 165, 165, 0.45);
-            color: #fecaca;
-        }
-
-        .badge-learn {
-            font-size: 0.68rem;
-            background: var(--accent);
-            color: white;
-            padding: 1px 6px;
-            border-radius: 8px;
-            font-weight: 600;
-        }
-
         /* Linki społecznościowe */
         .social-links {
             display: flex;
@@ -526,7 +506,7 @@
 
     <!-- Plik audio (PODMIEŃ src na nazwę swojego pliku .mp3 w tym samym folderze) -->
     <audio id="bg-music" loop>
-        <source src="utwor.mp3" type="audio/mpeg">
+        <source src="biosong.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Główna karta Bio -->
@@ -535,10 +515,8 @@
         <!-- Nagłówek -->
         <header class="profile-header stagger">
             <div class="avatar-wrapper">
-                <!-- Możesz zamienić ikonę poniżej na <img src="avatar.jpg" class="avatar" alt="Avatar"> -->
-                <div class="avatar">
-                    <i class="fa-solid fa-fire"></i>
-                </div>
+                <!-- PODMIEŃ src na nazwę swojego pliku z awatarem (np. avatar.jpg lub avatar.png) -->
+                <img src="avatar.jpg" class="avatar" alt="Avatar">
             </div>
             <h1 class="username">Kuba</h1>
             <p class="tagline">Music, Walking, Sking</p>
@@ -551,8 +529,8 @@
             </button>
             <div class="track-info">
                 <!-- PODMIEŃ tytuł i wykonawcę swojego ulubionego utworu -->
-                <div class="track-title">Califronia Love</div>
-                <div class="track-artist">White 2115</div>
+                <div class="track-title">Chciałam Ciebie więcej</div>
+                <div class="track-artist">White 2115 x Roxie Węgiel</div>
                 <div class="progress-bar" onclick="seekMusic(event)">
                     <div class="progress-fill" id="progress-fill"></div>
                 </div>
@@ -590,17 +568,15 @@
             </div>
             <div class="lang-tags">
                 <span class="lang-tag">🇵🇱 Polski</span>
-                <span class="lang-tag">🇩🇪 Niemiecki</span>
                 <span class="lang-tag">🇬🇧 Angielski</span>
-                <span class="lang-tag learning">🇪🇸 Hiszpański <span class="badge-learn">Uczę się</span></span>
-                <span class="lang-tag learning">🇫🇷 Francuski <span class="badge-learn">Uczę się</span></span>
+                <span class="lang-tag">🇩🇪 Niemiecki</span>
             </div>
         </section>
 
         <!-- Social Media -->
         <section class="social-links stagger">
             <!-- Instagram (PODMIEŃ href oraz nick) -->
-            <a href="https://instagram.com/twoj_nick" target="_blank" rel="noopener" class="social-btn">
+            <a href="https://www.instagram.com/insta_kubaa/" target="_blank" rel="noopener" class="social-btn">
                 <div class="social-left">
                     <i class="fa-brands fa-instagram"></i>
                     <div>
@@ -612,36 +588,36 @@
             </a>
 
             <!-- Discord (kliknięcie kopiuje nick do schowka - PODMIEŃ nick w funkcji copyDiscord i tekście) -->
-            <div class="social-btn" onclick="copyDiscord('twoj_nick_dsc')">
+            <div class="social-btn" onclick="copyDiscord('kubix_01')">
                 <div class="social-left">
                     <i class="fa-brands fa-discord"></i>
                     <div>
                         <span class="social-platform">Discord (kliknij, aby skopiować)</span>
-                        <span class="social-handle">Kubix_01</span>
+                        <span class="social-handle">kubix_01</span>
                     </div>
                 </div>
                 <i class="fa-regular fa-copy social-action"></i>
             </div>
 
             <!-- TikTok (PODMIEŃ href oraz nick) -->
-            <a href="https://tiktok.com/@twoj_nick" target="_blank" rel="noopener" class="social-btn">
+            <a href="https://www.tiktok.com/@kubix11_" target="_blank" rel="noopener" class="social-btn">
                 <div class="social-left">
                     <i class="fa-brands fa-tiktok"></i>
                     <div>
                         <span class="social-platform">TikTok</span>
-                        <span class="social-handle">Kubix</span>
+                        <span class="social-handle">kubix_11</span>
                     </div>
                 </div>
                 <i class="fa-solid fa-arrow-up-right-from-square social-action"></i>
             </a>
 
             <!-- YouTube (PODMIEŃ href oraz nazwę kanału) -->
-            <a href="https://youtube.com/@twoj_kanal" target="_blank" rel="noopener" class="social-btn">
+            <a href="https://www.youtube.com/@Kubix_Music_Offiicial" target="_blank" rel="noopener" class="social-btn">
                 <div class="social-left">
                     <i class="fa-brands fa-youtube"></i>
                     <div>
                         <span class="social-platform">YouTube</span>
-                        <span class="social-handle">Brak</span>
+                        <span class="social-handle">Kubix_Music</span>
                     </div>
                 </div>
                 <i class="fa-solid fa-arrow-up-right-from-square social-action"></i>
