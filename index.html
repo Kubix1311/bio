@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio | Kuba</title>
+    <!-- Ikony Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Czcionka Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #0a0304;
+            --card-bg: rgba(24, 7, 10, 0.72);
+            --card-border: rgba(220, 38, 38, 0.25);
+            --accent: #dc2626;
+            --accent-bright: #ef4444;
+            --accent-deep: #7f1d1d;
+            --accent-glow: rgba(220, 38, 38, 0.4);
+            --text-main: #fef2f2;
+            --text-muted: #fca5a5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at top, #1f060a 0%, #0a0304 75%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Siatka i pulsujące ciemno-czerwone poświaty w tle */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(220, 38, 38, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(220, 38, 38, 0.06) 1px, transparent 1px);
+            background-size: 38px 38px;
+            z-index: -2;
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(95px);
+            z-index: -1;
+            animation: floatOrb 9s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
+            width: 340px;
+            height: 340px;
+            background: rgba(185, 28, 28, 0.45);
+            top: 8%;
+            left: 12%;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: rgba(127, 29, 29, 0.5);
+            bottom: 8%;
+            right: 12%;
+            animation-delay: -4.5s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(35px, -35px) scale(1.12); }
+        }
+
+        /* Ekran powitalny (odblokowuje autoplay audio w przeglądarce) */
+        #enter-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 3, 4, 0.94);
+            backdrop-filter: blur(16px);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        #enter-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .enter-icon {
+            font-size: 2rem;
+            color: var(--accent-bright);
+            filter: drop-shadow(0 0 12px var(--accent-glow));
+            animation: pulseText 1.8s infinite;
+        }
+
+        .enter-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            animation: pulseText 1.8s infinite;
+        }
+
+        @keyframes pulseText {
+            0%, 100% { opacity: 0.45; transform: scale(0.98); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+
+        /* Główna karta Bio */
+        .bio-card {
+            width: 100%;
+            max-width: 470px;
+            background: var(--card-bg);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 32px 26px;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 30px rgba(153, 27, 27, 0.2);
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .bio-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Nagłówek profilu */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--accent-bright), var(--accent-deep));
+            box-shadow: 0 0 25px var(--accent-glow);
+            animation: avatarGlow 3s infinite alternate;
+        }
+
+        @keyframes avatarGlow {
+            0% { box-shadow: 0 0 15px rgba(220, 38, 38, 0.35); }
+            100% { box-shadow: 0 0 30px rgba(239, 68, 68, 0.7); }
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #1a0508;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: var(--accent-bright);
+        }
+
+        .username {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 12px rgba(220, 38, 38, 0.45);
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            opacity: 0.85;
+        }
+
+        /* Odtwarzacz muzyki */
+        .music-player {
+            background: rgba(45, 10, 15, 0.65);
+            border: 1px solid rgba(239, 68, 68, 0.22);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .play-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--accent-bright), var(--accent-deep));
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 0 15px var(--accent-glow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 22px rgba(239, 68, 68, 0.75);
+        }
+
+        .track-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .track-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .track-artist {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            opacity: 0.85;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin-top: 8px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+            border-radius: 4px;
+            transition: width 0.1s linear;
+        }
+
+        /* Animowany equalizer */
+        .equalizer {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 18px;
+        }
+
+        .eq-bar {
+            width: 3px;
+            background: var(--accent-bright);
+            border-radius: 2px;
+            height: 4px;
+            transition: height 0.2s ease;
+        }
+
+        .equalizer.playing .eq-bar {
+            animation: eqBounce 0.7s infinite alternate ease-in-out;
+        }
+
+        .equalizer.playing .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+        .equalizer.playing .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+        .equalizer.playing .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+
+        @keyframes eqBounce {
+            0% { height: 4px; }
+            100% { height: 18px; }
+        }
+
+        /* Sekcja informacji: Gra i Miasto */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .info-box {
+            background: rgba(38, 9, 13, 0.55);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .info-box:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-bright);
+        }
+
+        .info-box i {
+            font-size: 1.25rem;
+            color: var(--accent-bright);
+        }
+
+        .info-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            opacity: 0.8;
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* Sekcja języków */
+        .languages-box {
+            background: rgba(38, 9, 13, 0.55);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lang-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .lang-tag {
+            font-size: 0.82rem;
+            padding: 5px 11px;
+            border-radius: 20px;
+            background: rgba(220, 38, 38, 0.16);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.25s ease;
+        }
+
+        .lang-tag:hover {
+            background: rgba(220, 38, 38, 0.32);
+            transform: scale(1.04);
+        }
+
+        .lang-tag.learning {
+            background: rgba(127, 29, 29, 0.25);
+            border-style: dashed;
+            border-color: rgba(252, 165, 165, 0.45);
+            color: #fecaca;
+        }
+
+        .badge-learn {
+            font-size: 0.68rem;
+            background: var(--accent);
+            color: white;
+            padding: 1px 6px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        /* Linki społecznościowe */
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 16px;
+            border-radius: 14px;
+            background: rgba(38, 9, 13, 0.6);
+            border: 1px solid rgba(220, 38, 38, 0.22);
+            color: var(--text-main);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-btn:hover {
+            transform: translateX(5px);
+            background: rgba(153, 27, 27, 0.35);
+            border-color: var(--accent-bright);
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.25);
+        }
+
+        .social-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .social-left i {
+            font-size: 1.25rem;
+            width: 24px;
+            text-align: center;
+            color: var(--accent-bright);
+            transition: transform 0.3s ease;
+        }
+
+        .social-btn:hover .social-left i {
+            transform: scale(1.15);
+        }
+
+        .social-platform {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .social-handle {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .social-action {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            opacity: 0.7;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .social-btn:hover .social-action {
+            opacity: 1;
+            transform: translateX(3px);
+        }
+
+        /* Powiadomienie o skopiowaniu Discorda */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Opóźnione animacje wejścia elementów */
+        .stagger {
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .bio-card.visible .stagger {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .bio-card.visible .stagger:nth-child(1) { transition-delay: 0.1s; }
+        .bio-card.visible .stagger:nth-child(2) { transition-delay: 0.2s; }
+        .bio-card.visible .stagger:nth-child(3) { transition-delay: 0.3s; }
+        .bio-card.visible .stagger:nth-child(4) { transition-delay: 0.4s; }
+        .bio-card.visible .stagger:nth-child(5) { transition-delay: 0.5s; }
+    </style>
+</head>
+<body>
+
+    <!-- Tło -->
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Ekran startowy (umożliwia autoplay muzyki po kliknięciu) -->
+    <div id="enter-overlay" onclick="enterSite()">
+        <i class="fa-solid fa-compact-disc fa-spin enter-icon"></i>
+        <div class="enter-text">[ Kliknij, aby wejść ]</div>
+    </div>
+
+    <!-- Plik audio (PODMIEŃ src na nazwę swojego pliku .mp3 w tym samym folderze) -->
+    <audio id="bg-music" loop>
+        <source src="utwor.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Główna karta Bio -->
+    <main class="bio-card" id="bio-card">
+        
+        <!-- Nagłówek -->
+        <header class="profile-header stagger">
+            <div class="avatar-wrapper">
+                <!-- Możesz zamienić ikonę poniżej na <img src="avatar.jpg" class="avatar" alt="Avatar"> -->
+                <div class="avatar">
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+            </div>
+            <h1 class="username">Kuba</h1>
+            <p class="tagline">Valorant • Kraków • Languages</p>
+        </header>
+
+        <!-- Odtwarzacz muzyki -->
+        <section class="music-player stagger">
+            <button class="play-btn" id="play-pause-btn" onclick="toggleMusic()" aria-label="Odtwórz/Wstrzymaj">
+                <i class="fa-solid fa-pause" id="play-icon"></i>
+            </button>
+            <div class="track-info">
+                <!-- PODMIEŃ tytuł i wykonawcę swojego ulubionego utworu -->
+                <div class="track-title">Jamais sans toi</div>
+                <div class="track-artist">Angélina</div>
+                <div class="progress-bar" onclick="seekMusic(event)">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            <div class="equalizer" id="equalizer">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+            </div>
+        </section>
+
+        <!-- Ulubiona gra i miasto -->
+        <section class="info-grid stagger">
+            <div class="info-box">
+                <i class="fa-solid fa-crosshairs"></i>
+                <div>
+                    <div class="info-label">Ulubiona gra</div>
+                    <div class="info-value">Valorant</div>
+                </div>
+            </div>
+            <div class="info-box">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <div class="info-label">Fav miasto</div>
+                    <div class="info-value">Kraków</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Języki -->
+        <section class="languages-box stagger">
+            <div class="section-title">
+                <i class="fa-solid fa-language"></i> Języki
+            </div>
+            <div class="lang-tags">
+                <span class="lang-tag">🇵🇱 Polski</span>
+                <span class="lang-tag">🇩🇪 Niemiecki</span>
+                <span class="lang-tag">🇬🇧 Angielski</span>
+                <span class="lang-tag learning">🇪🇸 Hiszpański <span class="badge-learn">Uczę się</span></span>
+                <span class="lang-tag learning">🇫🇷 Francuski <span class="badge-learn">Uczę się</span></span>
+            </div>
+        </section>
+
+        <!-- Social Media -->
+        <section class="social-links stagger">
+            <!-- Instagram (PODMIEŃ href oraz nick) -->
+            <a href="https://instagram.com/twoj_nick" target="_blank" rel="noopener" class="social-btn">
+                <div class="social-left">
+                    <i class="fa-brands fa-instagram"></i>
+                    <div>
+                        <span class="social-platform">Instagram</span>
+                        <span class="social-handle">@twoj_nick</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square social-action"></i>
+            </a>
+
+            <!-- Discord (kliknięcie kopiuje nick do schowka - PODMIEŃ nick w funkcji copyDiscord i tekście) -->
+            <div class="social-btn" onclick="copyDiscord('twoj_nick_dsc')">
+                <div class="social-left">
+                    <i class="fa-brands fa-discord"></i>
+                    <div>
+                        <span class="social-platform">Discord (kliknij, aby skopiować)</span>
+                        <span class="social-handle">twoj_nick_dsc</span>
+                    </div>
+                </div>
+                <i class="fa-regular fa-copy social-action"></i>
+            </div>
+
+            <!-- TikTok (PODMIEŃ href oraz nick) -->
+            <a href="https://tiktok.com/@twoj_nick" target="_blank" rel="noopener" class="social-btn">
+                <div class="social-left">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <div>
+                        <span class="social-platform">TikTok</span>
+                        <span class="social-handle">@twoj_nick</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square social-action"></i>
+            </a>
+
+            <!-- YouTube (PODMIEŃ href oraz nazwę kanału) -->
+            <a href="https://youtube.com/@twoj_kanal" target="_blank" rel="noopener" class="social-btn">
+                <div class="social-left">
+                    <i class="fa-brands fa-youtube"></i>
+                    <div>
+                        <span class="social-platform">YouTube</span>
+                        <span class="social-handle">@twoj_kanal</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square social-action"></i>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Powiadomienie Toast -->
+    <div class="toast" id="toast">Skopiowano nick Discord!</div>
+
+    <script>
+        const audio = document.getElementById('bg-music');
+        const playIcon = document.getElementById('play-icon');
+        const equalizer = document.getElementById('equalizer');
+        const progressFill = document.getElementById('progress-fill');
+
+        // Ustawienie domyślnej głośności na 40%
+        audio.volume = 0.4;
+
+        function enterSite() {
+            const overlay = document.getElementById('enter-overlay');
+            const card = document.getElementById('bio-card');
+            
+            overlay.classList.add('hidden');
+            card.classList.add('visible');
+
+            // Start muzyki po interakcji użytkownika
+            audio.play().then(() => {
+                playIcon.className = 'fa-solid fa-pause';
+                equalizer.classList.add('playing');
+            }).catch(() => {
+                playIcon.className = 'fa-solid fa-play';
+                equalizer.classList.remove('playing');
+            });
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                playIcon.className = 'fa-solid fa-pause';
+                equalizer.classList.add('playing');
+            } else {
+                audio.pause();
+                playIcon.className = 'fa-solid fa-play';
+                equalizer.classList.remove('playing');
+            }
+        }
+
+        // Aktualizacja paska postępu utworu
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const percent = (audio.currentTime / audio.duration) * 100;
+                progressFill.style.width = percent + '%';
+            }
+        });
+
+        // Przewijanie utworu kliknięciem w pasek
+        function seekMusic(e) {
+            const bar = e.currentTarget;
+            const clickX = e.offsetX;
+            const width = bar.clientWidth;
+            if (audio.duration) {
+                audio.currentTime = (clickX / width) * audio.duration;
+            }
+        }
+
+        // Kopiowanie nicku Discord
+        function copyDiscord(username) {
+            navigator.clipboard.writeText(username).then(() => {
+                const toast = document.getElementById('toast');
+                toast.textContent = `Skopiowano: ${username}`;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2500);
+            });
+        }
+    </script>
+</body>
+</html>
